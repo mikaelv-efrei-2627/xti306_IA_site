@@ -468,3 +468,15 @@ pre.chunk code {
   border-left: 2px dashed #6d6c66;
   z-index: 1;
 }
+
+/* --------------------------------------------------------------------------
+   10. Python figures
+   --------------------------------------------------------------------------
+   Quarto writes the pixel size of a matplotlib figure in the width and height
+   attributes of its <img>. A wide figure then overflows the text column and
+   gets a horizontal scrollbar: scale it down to the column width instead. */
+
+.cell-output-display img {
+  max-width: 100%;
+  height: auto;
+}
