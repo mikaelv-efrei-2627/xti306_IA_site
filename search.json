@@ -1,5 +1,16 @@
 [
   {
+    "objectID": "tp6.html",
+    "href": "tp6.html",
+    "title": "TP6 - L’agent d’Electrowl",
+    "section": "",
+    "text": "Le TP6 construit un agent : un LLM qui appelle des outils pour consulter les commandes des clients d’Electrowl, chercher dans ses documents, et créer des retours. Vous utilisez ensuite un agent de code, Codex, pour le modifier, puis vous attaquez votre agent pour le corriger.\n\n1 Avant la séance : installer Codex\nLa partie B du TP utilise Codex, l’agent de code d’OpenAI, avec votre compte ChatGPT. Installez-le avant la séance : l’installation et la connexion prennent du temps.\n\nSi vous n’avez pas de compte ChatGPT, créez-en un sur chatgpt.com. Le compte gratuit suffit.\nInstallez Codex en suivant la page d’installation officielle, onglet de votre système. Sous Windows, Codex fonctionne directement dans PowerShell, sans WSL. Il faut Windows 11, ou Windows 10 à jour (version 1809 ou plus récente).\nDans un terminal, lancez codex login, choisissez Sign in with ChatGPT, et connectez-vous dans le navigateur.\nVérifiez l’installation avec une seule demande, très courte : tapez Réponds seulement OK, attendez la réponse, puis quittez avec /quit.\n\n\n\n\n\n\n\nAvertissementLe quota du compte gratuit\n\n\n\nLe compte gratuit permet environ 30 demandes à Codex par mois, à partir de la première utilisation. Le TP en demande 1 ou 2. N’utilisez pas Codex d’ici la séance : si votre quota est épuisé, vous ferez la partie B avec un camarade.\n\n\n\n\n2 Récupérer le TP\n\nCliquez sur ce lien d’invitation Classroom50\nCliquez sur “Accept assignment” puis “Open repository”\nCopiez l’URL de votre nouveau repository GitHub, et ouvrez-le dans PyCharm (File -&gt; Project From Version Control)\nOuvrez requirements.txt, et cliquez sur “pip update from requirements.txt”, comme au TP1. Les bibliothèques sont les mêmes qu’au TP5 : lancez l’installation dès le début de la séance.\n\n\n\n3 Clé API Groq\nLe TP utilise la même clé qu’aux TP4 et TP5 : copiez le fichier .env de votre repository du TP5 à la racine de celui du TP6.\n\n\n\n\n\n\nAvertissementLa clé est un secret\n\n\n\nLe fichier .env est dans le .gitignore : il n’est pas envoyé sur GitHub avec vos commits. Vérifiez-le : dans PyCharm, .env ne doit pas apparaître dans la fenêtre de commit.\nCodex peut lire tous les fichiers du repository, y compris .env. Ne lui demandez jamais d’afficher ou de vérifier votre clé.\n\n\n\n\n4 Organisation du TP\nLe notebook tp6_agents.ipynb vous guide. Le code de l’agent est dans agent.py : vous le complétez dans PyCharm, et le notebook le recharge automatiquement à chaque modification.\n\n\n\nPartie\nContenu\n\n\n\n\nA\nDévelopper l’agent\n\n\nB\nUtiliser Codex\n\n\nC\nAttaquer l’agent, puis le corriger\n\n\n\nLes sections Bonus du notebook sont facultatives : faites-les si vous avez terminé en avance.\nChaque question d’un client demande plusieurs appels au LLM. Comme aux TP précédents, le notebook garde les réponses dans llm_cache.json : une cellule relancée sans modification ne refait pas les appels.",
+    "crumbs": [
+      "TPs",
+      "TP6 - L'agent d'Electrowl"
+    ]
+  },
+  {
     "objectID": "tp4.html",
     "href": "tp4.html",
     "title": "TP4 - Trier des mails avec un LLM",
