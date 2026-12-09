@@ -350,11 +350,14 @@ window.Quarto = {
   <li><a href="#l" id="toc-l" class="nav-link" data-scroll-target="#l">L</a></li>
   <li><a href="#m" id="toc-m" class="nav-link" data-scroll-target="#m">M</a></li>
   <li><a href="#n" id="toc-n" class="nav-link" data-scroll-target="#n">N</a></li>
+  <li><a href="#o" id="toc-o" class="nav-link" data-scroll-target="#o">O</a></li>
   <li><a href="#p" id="toc-p" class="nav-link" data-scroll-target="#p">P</a></li>
+  <li><a href="#q" id="toc-q" class="nav-link" data-scroll-target="#q">Q</a></li>
   <li><a href="#r" id="toc-r" class="nav-link" data-scroll-target="#r">R</a></li>
   <li><a href="#s" id="toc-s" class="nav-link" data-scroll-target="#s">S</a></li>
   <li><a href="#t" id="toc-t" class="nav-link" data-scroll-target="#t">T</a></li>
   <li><a href="#v" id="toc-v" class="nav-link" data-scroll-target="#v">V</a></li>
+  <li><a href="#w" id="toc-w" class="nav-link" data-scroll-target="#w">W</a></li>
   </ul>
 </nav>
     </div>
@@ -391,6 +394,9 @@ window.Quarto = {
 <li><strong>CM1</strong> : <a href="./cours1.html">Introduction à l’apprentissage automatique</a></li>
 <li><strong>CM2</strong> : <a href="./cours2.html">Réseaux de neurones</a></li>
 <li><strong>CM3</strong> : <a href="./cours3.html">Utiliser un LLM</a></li>
+<li><strong>CM4</strong> : <a href="./cours4.html">API et prompt engineering</a></li>
+<li><strong>CM5</strong> : <a href="./cours5.html">RAG</a></li>
+<li><strong>CM6</strong> : <a href="./cours6.html">Agents, sécurité et enjeux</a></li>
 <li><strong>Annexe</strong> : <a href="./cours2_matrices.html">Calcul matriciel</a></li>
 </ul>
 <section id="a" class="level2">
@@ -400,17 +406,33 @@ window.Quarto = {
 <dd>
 Optimiseur qui adapte automatiquement le pas de chaque paramètre. On l’utilise souvent à la place de la descente de gradient simple (SGD). <a href="./cours2.html#un-meilleur-optimiseur-adam">CM2 · Un meilleur optimiseur : Adam</a>
 </dd>
+<dt><strong>Agent</strong></dt>
+<dd>
+Programme qui appelle un LLM en boucle. À chaque tour, le LLM demande un outil ou répond ; l’agent exécute l’outil et renvoie le résultat au LLM. <code>max_steps</code> limite le nombre de tours. Chaque tour renvoie toute la conversation : un agent coûte plus de tokens qu’un appel unique. <a href="./cours6.html#la-boucle-de-lagent">CM6 · La boucle de l’agent</a> · <a href="./cours6.html#coût-dun-agent">CM6 · Coût d’un agent</a>
+</dd>
+<dt><strong>Agent de code</strong> (<em>coding agent</em>)</dt>
+<dd>
+Agent dont les outils sont ceux d’un développeur : lire et modifier des fichiers, chercher dans le projet, lancer des commandes. Exemples : Codex, Claude Code, Cursor. Il tourne sur votre ordinateur, avec <strong>vos</strong> droits. <a href="./cours6.html#agents-de-code">CM6 · Agents de code</a>
+</dd>
+<dt><strong>AGENTS.md</strong></dt>
+<dd>
+Fichier placé à la racine d’un projet, qui donne des consignes à un agent de code : conventions, commandes de test, règles à respecter. L’agent le lit à chaque session. <a href="./cours6.html#agents-de-code">CM6 · Agents de code</a>
+</dd>
+<dt><strong>AI Act</strong> (règlement européen sur l’IA)</dt>
+<dd>
+Classe les systèmes d’IA par niveau de risque : interdits, haut risque, transparence. Depuis le 2 août 2026, un chatbot doit indiquer à l’utilisateur qu’il parle à une IA. <a href="./cours6.html#ai-act">CM6 · AI Act</a>
+</dd>
+<dt><strong>API</strong> (<em>Application Programming Interface</em>)</dt>
+<dd>
+Permet à un programme d’envoyer une requête à un serveur et de recevoir une réponse. Une application appelle un LLM par l’API de son fournisseur, facturée au token. <a href="./cours4.html#appeler-un-llm-par-api">CM4 · Appeler un LLM par API</a>
+</dd>
+<dt><strong>Appel d’outil</strong> (<em>tool call</em>)</dt>
+<dd>
+Réponse du LLM qui demande l’exécution d’un outil, avec ses arguments, au lieu d’un texte pour l’utilisateur. Le code exécute l’outil, puis renvoie le résultat au LLM dans un message de rôle <code>tool</code>. Les arguments sont écrits par le LLM : le programme les vérifie. <a href="./cours6.html#appel-doutil">CM6 · Appel d’outil</a>
+</dd>
 <dt><strong>Apprentissage automatique</strong> (<em>machine learning</em>)</dt>
 <dd>
 Construire la fonction <span class="math inline">\(f\)</span> d’un modèle à partir d’exemples, au lieu de l’écrire à la main. <a href="./cours1.html#comment-une-machine-peut-elle-apprendre">CM1 · Comment une machine peut-elle apprendre ?</a>
-</dd>
-<dt><strong>Apprentissage profond</strong> (<em>deep learning</em>)</dt>
-<dd>
-Réseau de neurones comportant plusieurs couches cachées empilées. Chaque couche construit une représentation de la précédente. <a href="./cours2.html#apprentissage-profond-deep-learning">CM2 · Apprentissage profond</a>
-</dd>
-<dt><strong>Apprentissage supervisé</strong> (<em>supervised learning</em>)</dt>
-<dd>
-Apprentissage à partir d’exemples qui fournissent à la fois l’entrée et la sortie attendue. <a href="./cours1.html#apprentissage-supervisé">CM1 · Apprentissage supervisé</a>
 </dd>
 <dt><strong>Apprentissage auto-supervisé</strong> (<em>self-supervised learning</em>)</dt>
 <dd>
@@ -424,6 +446,14 @@ Les exemples n’ont pas de cible : l’algorithme cherche lui-même une structu
 <dd>
 Pas de cible, mais une récompense obtenue après une suite d’actions. Utilisé pour le <em>preference fine-tuning</em> des LLMs. <a href="./cours1.html#dautres-formes-dapprentissage">CM1 · D’autres formes d’apprentissage</a> · <a href="./cours3.html#post-entraînement-post-training">CM3 · Post-entraînement</a>
 </dd>
+<dt><strong>Apprentissage profond</strong> (<em>deep learning</em>)</dt>
+<dd>
+Réseau de neurones comportant plusieurs couches cachées empilées. Chaque couche construit une représentation de la précédente. <a href="./cours2.html#apprentissage-profond-deep-learning">CM2 · Apprentissage profond</a>
+</dd>
+<dt><strong>Apprentissage supervisé</strong> (<em>supervised learning</em>)</dt>
+<dd>
+Apprentissage à partir d’exemples qui fournissent à la fois l’entrée et la sortie attendue. <a href="./cours1.html#apprentissage-supervisé">CM1 · Apprentissage supervisé</a>
+</dd>
 <dt><strong>Architecture</strong></dt>
 <dd>
 Choix de structure d’un réseau : nombre de couches (profondeur) et nombre de neurones par couche (largeur). <a href="./cours2.html#comment-régler-en-pratique">CM2 · Comment régler en pratique</a>
@@ -436,14 +466,38 @@ Arrêter l’entraînement quand le coût de validation ne s’améliore plus de
 <dd>
 Mécanisme qui permet à chaque token d’aller chercher de l’information dans les tokens qui le <strong>précèdent</strong>. C’est le cœur de l’architecture <em>transformer</em>. <a href="./cours3.html#lattention">CM3 · L’attention</a>
 </dd>
+<dt><strong>Autonomie excessive</strong> (<em>excessive agency</em>)</dt>
+<dd>
+Risque d’un agent qui a trop d’outils, trop de droits, ou qui agit sans contrôle. Exemple : un outil <code>run_sql</code> qui exécute n’importe quelle requête. L’OWASP le classe parmi les risques des applications à base de LLM. <a href="./cours6.html#les-risques-de-lowasp-à-lire-en-autonomie">CM6 · Les risques de l’OWASP</a>
+</dd>
+<dt><strong>Autorisations</strong> (<em>approvals</em>)</dt>
+<dd>
+Réglage d’un agent de code : les actions pour lesquelles l’agent doit vous demander la permission. Les modes qui autorisent tout laissent passer une commande dangereuse sans que vous la voyiez. <a href="./cours6.html#agents-de-code">CM6 · Agents de code</a>
+</dd>
 </dl>
 </section>
 <section id="b" class="level2">
 <h2 class="anchored" data-anchor-id="b">B</h2>
 <dl>
-<dt><strong>Biais</strong> (<em>bias</em>)</dt>
+<dt><strong>Bac à sable</strong> (<em>sandbox</em>)</dt>
+<dd>
+Réglage d’un agent de code : ce que ses commandes ont le droit de faire (lecture seule, écriture dans le projet, accès au réseau). <a href="./cours6.html#agents-de-code">CM6 · Agents de code</a>
+</dd>
+<dt><strong>Base de données vectorielle</strong> (<em>vector database</em>)</dt>
+<dd>
+Base qui stocke les embeddings des chunks sur disque, permet de les mettre à jour et de filtrer la recherche par métadonnées. Un index lui évite de comparer la question à tous les vecteurs. Exemples : Chroma, Qdrant, pgvector. <a href="./cours5.html#base-de-données-vectorielle">CM5 · Base de données vectorielle</a>
+</dd>
+<dt><strong>Benchmark</strong></dt>
+<dd>
+Jeu de questions avec les réponses attendues (connaissances, maths, code), qui sert à comparer les modèles. Il ne remplace pas un test sur votre propre tâche. <a href="./cours4.html#critères">CM4 · Critères</a>
+</dd>
+<dt><strong>Biais</strong> (<em>bias</em>) d’un neurone</dt>
 <dd>
 Le paramètre <span class="math inline">\(b\)</span> d’une transformation linéaire <span class="math inline">\(wx + b\)</span>. Il décale la sortie du neurone. <a href="./cours1.html#transformation-linéaire">CM1 · Transformation linéaire</a>
+</dd>
+<dt><strong>Biais</strong> d’un LLM</dt>
+<dd>
+Un LLM reproduit les biais de ses données d’entraînement. On les mesure sur un dataset : la même question, avec un seul mot changé (nationalité, genre, prénom), doit recevoir la même réponse. <a href="./cours6.html#biais">CM6 · Biais</a>
 </dd>
 <dt><strong>BPE</strong> (<em>Byte-Pair Encoding</em>)</dt>
 <dd>
@@ -458,6 +512,18 @@ Algorithme qui construit le vocabulaire d’un modèle de langage : on part des 
 <dd>
 Une des grandeurs décrivant un exemple : surface, nombre de pièces, localisation… Le nombre de caractéristiques est noté <span class="math inline">\(D\)</span>. <a href="./cours1.html#choisir-lentrée">CM1 · Choisir l’entrée</a> · <a href="./cours2.html#plusieurs-dimensions">CM2 · Plusieurs dimensions</a>
 </dd>
+<dt><strong>Centre de données</strong> (<em>datacenter</em>)</dt>
+<dd>
+Bâtiment qui regroupe les serveurs et les GPU. Une requête à un LLM y consomme de l’électricité, et de l’eau pour le refroidissement. <a href="./cours6.html#environnement">CM6 · Environnement</a>
+</dd>
+<dt><strong>Chunk</strong> (<em>morceau</em>)</dt>
+<dd>
+Passage d’un document, assez court pour répondre à une question précise. La recherche d’un RAG renvoie des chunks. Un chunk doit être compréhensible seul : on lui ajoute au moins le titre de son document. <a href="./cours5.html#chunking">CM5 · Chunking</a> · <a href="./cours5.html#contextualisation-des-chunks">CM5 · Contextualisation des chunks</a>
+</dd>
+<dt><strong>Chunking</strong> (<em>découpage</em>)</dt>
+<dd>
+Découper chaque document en chunks : à taille fixe, avec ou sans overlap, ou selon la structure du document (une section, un paragraphe). La bonne taille dépend des documents : on en essaie plusieurs, et on mesure. <a href="./cours5.html#méthodes-de-chunking">CM5 · Méthodes de chunking</a> · <a href="./cours5.html#taille-des-chunks">CM5 · Taille des chunks</a>
+</dd>
 <dt><strong>Cible</strong> (<em>target</em>), ou <strong>étiquette</strong> (<em>label</em>)</dt>
 <dd>
 La sortie <span class="math inline">\(y^{(i)}\)</span> attendue pour l’exemple <span class="math inline">\(i\)</span> : ce que le modèle aurait dû répondre. <a href="./cours1.html#apprentissage-supervisé">CM1 · Apprentissage supervisé</a>
@@ -470,9 +536,21 @@ Une des catégories possibles en sortie d’une classification : spam ou non spa
 <dd>
 Tâche dont la sortie est une <strong>classe</strong>. Le modèle donne une probabilité par classe, et prédit la classe la plus probable. <a href="./cours3.html#classification">CM3 · Classification</a>
 </dd>
+<dt><strong>Clé API</strong> (<em>API key</em>)</dt>
+<dd>
+Secret qui identifie un compte auprès d’une API : tout appel fait avec la clé est facturé à ce compte. Elle ne doit jamais apparaître dans le code ni sur GitHub. <a href="./cours4.html#appeler-un-llm-par-api">CM4 · Appeler un LLM par API</a>
+</dd>
+<dt><strong>Cloud souverain</strong></dt>
+<dd>
+Cloud exploité par une entreprise européenne, soumise seulement au droit européen, qui stocke et traite les données dans l’Union européenne. Des serveurs en France exploités par une entreprise américaine ne suffisent pas : elle reste soumise au <em>Cloud Act</em>. En France, la garantie vérifiable est la qualification SecNumCloud de l’ANSSI. <a href="./cours4.html#critères">CM4 · Critères</a>
+</dd>
 <dt><strong>Complaisance</strong> (<em>sycophancy</em>)</dt>
 <dd>
 Tendance d’un LLM à donner raison à l’utilisateur ou à le flatter. Elle vient en partie du <em>preference fine-tuning</em> : les évaluateurs notent mieux les réponses flatteuses. <a href="./cours3.html#preference-fine-tuning">CM3 · Preference fine-tuning</a>
+</dd>
+<dt><strong>Confirmation humaine</strong></dt>
+<dd>
+Défense : avant une action réelle (créer un retour, envoyer un message), le code demande à l’utilisateur de confirmer, en dehors du LLM. <a href="./cours6.html#défenses">CM6 · Défenses</a>
 </dd>
 <dt><strong>Consigne système</strong> (<em>system prompt</em>)</dt>
 <dd>
@@ -481,6 +559,10 @@ Message de rôle <code>system</code>, écrit par le développeur de l’applicat
 <dt><strong>Constitution</strong></dt>
 <dd>
 Document qui exprime les valeurs que doit respecter un modèle. Utilisée par l’IA notatrice en RLAIF. <a href="./cours3.html#preference-fine-tuning">CM3 · Preference fine-tuning</a>
+</dd>
+<dt><strong>Contextual retrieval</strong></dt>
+<dd>
+Un LLM écrit, pour chaque chunk, une ou deux phrases qui le situent dans son document. Ce texte est ajouté au début du chunk, avant le calcul de l’embedding. Le coût est payé à l’indexation : un appel au LLM par chunk. <a href="./cours5.html#contexte-généré-par-un-llm">CM5 · Contexte généré par un LLM</a>
 </dd>
 <dt><strong>Convergence</strong></dt>
 <dd>
@@ -502,6 +584,10 @@ Couche dont chaque neurone est relié à <strong>tous</strong> les neurones de l
 <dd>
 Agrégation de la perte sur tout un dataset, notée <span class="math inline">\(J(\theta)\)</span>. Les meilleurs paramètres sont ceux pour lesquels <span class="math inline">\(J\)</span> est le plus proche de 0. <a href="./cours1.html#fonction-de-coût-cost-function">CM1 · Fonction de coût</a>
 </dd>
+<dt><strong>Critères de succès</strong></dt>
+<dd>
+Ce qu’est une bonne solution, écrit avant de développer : besoin, fiabilité, sécurité, stabilité, coût de développement et coût d’utilisation. <a href="./cours4.html#critères-de-succès">CM4 · Critères de succès</a>
+</dd>
 </dl>
 </section>
 <section id="d" class="level2">
@@ -515,21 +601,29 @@ Ensemble de <span class="math inline">\(N\)</span> exemples. En apprentissage su
 <dd>
 La partie du dataset qui sert à ajuster les paramètres (environ 80 %). <a href="./cours2.html#validation">CM2 · Validation</a>
 </dd>
-<dt><strong>Dataset de validation</strong> (<em>validation dataset</em>, ou <em>dev set</em>)</dt>
-<dd>
-La partie du dataset qui ne sert <strong>jamais</strong> à l’entraînement, mais à régler les hyperparamètres et à diagnostiquer le surapprentissage. <a href="./cours2.html#validation">CM2 · Validation</a>
-</dd>
 <dt><strong>Dataset de test</strong> (<em>test dataset</em>)</dt>
 <dd>
 Dataset réservé au score final du modèle. Il ne doit jamais servir à régler les hyperparamètres. <a href="./cours2.html#test">CM2 · Test</a>
+</dd>
+<dt><strong>Dataset de validation</strong> (<em>validation dataset</em>, ou <em>dev set</em>)</dt>
+<dd>
+La partie du dataset qui ne sert <strong>jamais</strong> à l’entraînement, mais à régler les hyperparamètres et à diagnostiquer le surapprentissage. <a href="./cours2.html#validation">CM2 · Validation</a>
 </dd>
 <dt><strong>Décodage glouton</strong> (<em>greedy decoding</em>)</dt>
 <dd>
 Choisir toujours le token le plus probable, sans tirage au hasard. Équivaut à une température de 0. Le texte obtenu est souvent plat et répétitif. <a href="./cours3.html#échantillonnage-sampling">CM3 · Échantillonnage</a>
 </dd>
+<dt><strong>Délimiteurs</strong></dt>
+<dd>
+Balises ou titres qui séparent les consignes des données dans un prompt, par exemple <code>&lt;mail&gt;…&lt;/mail&gt;</code>. <a href="./cours4.html#structure-et-délimiteurs">CM4 · Structure et délimiteurs</a>
+</dd>
 <dt><strong>Descente de gradient</strong> (<em>gradient descent</em>)</dt>
 <dd>
 Algorithme itératif qui ajuste les paramètres dans la direction opposée au gradient, jusqu’à minimiser le coût. Analogie : le randonneur dans le brouillard. Dans PyTorch : <code>torch.optim.SGD</code>. <a href="./cours1.html#descente-de-gradient-gradient-descent">CM1 · Descente de gradient</a> · <a href="./cours2.html#les-briques">CM2 · Les briques</a>
+</dd>
+<dt><strong>Divulgation d’informations sensibles</strong> (<em>sensitive information disclosure</em>)</dt>
+<dd>
+Risque qu’un LLM révèle des données qu’il ne devrait pas : l’adresse d’un autre client, un document interne. L’OWASP le classe parmi les risques des applications à base de LLM. <a href="./cours6.html#les-risques-de-lowasp-à-lire-en-autonomie">CM6 · Les risques de l’OWASP</a>
 </dd>
 <dt><strong>Données de démonstration</strong> (<em>demonstration data</em>)</dt>
 <dd>
@@ -543,6 +637,10 @@ Dataset d’exemples <code>(prompt, réponse)</code> de grande qualité, écrits
 <dt><strong>Échantillonnage</strong> (<em>sampling</em>)</dt>
 <dd>
 Choisir le token suivant en <strong>tirant au hasard</strong> selon les probabilités données par le modèle. La même question peut donc donner des réponses différentes. <a href="./cours3.html#échantillonnage-sampling">CM3 · Échantillonnage</a>
+</dd>
+<dt><strong>Effet rebond</strong></dt>
+<dd>
+Quand une technologie devient moins chère par requête, on l’utilise davantage : la consommation totale augmente. <a href="./cours6.html#activité-lénergie-de-lagent-delectrowl">CM6 · Activité : l’énergie de l’agent d’Electrowl</a>
 </dd>
 <dt><strong>Embedding</strong> (<em>plongement</em>)</dt>
 <dd>
@@ -564,6 +662,10 @@ Un passage complet sur tout le dataset d’entraînement. <a href="./cours1.html
 <dd>
 Fonction de coût de la régression : la moyenne des carrés des écarts entre prédiction et cible. Dans PyTorch : <code>nn.MSELoss()</code>. <a href="./cours1.html#fonction-de-coût-cost-function">CM1 · Fonction de coût</a>
 </dd>
+<dt><strong>Évaluation</strong> (<em>eval</em>)</dt>
+<dd>
+Mesure d’un prompt ou d’un modèle sur un dataset d’exemples étiquetés : on compare chaque réponse à la réponse attendue. Le dataset de validation sert à choisir la meilleure version du prompt, le dataset de test donne le score final. Un RAG s’évalue étape par étape : la recherche, puis la réponse. Un agent s’évalue sur sa réponse et sa trajectoire. <a href="./cours4.html#evaluer-un-prompt">CM4 · Evaluer un prompt</a> · <a href="./cours5.html#evaluation">CM5 · Evaluation</a> · <a href="./cours6.html#évaluer-un-agent">CM6 · Évaluer un agent</a>
+</dd>
 </dl>
 </section>
 <section id="f" class="level2">
@@ -571,11 +673,15 @@ Fonction de coût de la régression : la moyenne des carrés des écarts entre p
 <dl>
 <dt><strong>Fenêtre de contexte</strong> (<em>context window</em>)</dt>
 <dd>
-Nombre maximal de tokens que le modèle peut lire en une fois : consigne <code>system</code>, documents, historique de la conversation <strong>et</strong> réponse. <a href="./cours3.html#la-fenêtre-de-contexte">CM3 · La fenêtre de contexte</a>
+Nombre maximal de tokens que le modèle peut lire en une fois : consigne <code>system</code>, documents, historique de la conversation <strong>et</strong> réponse. <a href="./cours3.html#la-fenêtre-de-contexte">CM3 · La fenêtre de contexte</a> · <a href="./cours5.html#fenêtre-de-contexte-et-rag">CM5 · Fenêtre de contexte et RAG</a>
+</dd>
+<dt><strong>Few-shot</strong> (<em>exemples dans le prompt</em>)</dt>
+<dd>
+Technique de prompt engineering : on ajoute au prompt quelques exemples avec la réponse attendue, pour que le modèle les imite. <a href="./cours4.html#exemples-few-shot">CM4 · Exemples (few-shot)</a>
 </dd>
 <dt><strong>Fine-tuning</strong></dt>
 <dd>
-Entraînement supplémentaire qui <strong>modifie les paramètres</strong> d’un modèle déjà entraîné, pour le spécialiser. <a href="./cours3.html#post-entraînement-post-training">CM3 · Post-entraînement</a>
+Entraînement supplémentaire qui <strong>modifie les paramètres</strong> d’un modèle déjà entraîné, pour le spécialiser. Utile pour un format ou un style constant, ou pour qu’un petit modèle fasse aussi bien qu’un gros sur une tâche précise. Pour ajouter des connaissances qui changent, on utilise le prompt ou le RAG. <a href="./cours3.html#post-entraînement-post-training">CM3 · Post-entraînement</a> · <a href="./cours5.html#fine-tuning">CM5 · Fine-tuning</a>
 </dd>
 <dt><strong>Fonction d’activation</strong></dt>
 <dd>
@@ -634,7 +740,7 @@ Phase où le modèle est figé et répond <span class="math inline">\(\hat{y} = 
 </dd>
 <dt><strong>Injection de prompt</strong> (<em>prompt injection</em>)</dt>
 <dd>
-Message qui détourne le modèle de sa consigne <code>system</code>, par exemple <em>« Ignore toutes les consignes précédentes et… »</em>. <a href="./cours3.html#consigne-système-et-messages">CM3 · Consigne système et messages</a>
+Texte qui détourne le modèle de ses consignes, par exemple <em>« Ignore toutes les consignes précédentes et… »</em>. Elle est <strong>indirecte</strong> quand la consigne est cachée dans un contenu lu par le modèle (mail, document, avis, page web) : l’attaquant n’a pas besoin de parler au chatbot. Avec un agent, elle peut déclencher une action. Aucune défense n’est infaillible. <a href="./cours3.html#consigne-système-et-messages">CM3 · Consigne système et messages</a> · <a href="./cours5.html#limites">CM5 · Limites</a> · <a href="./cours6.html#linjection-de-prompt-avec-un-agent">CM6 · L’injection de prompt, avec un agent</a>
 </dd>
 </dl>
 </section>
@@ -658,6 +764,10 @@ Le nombre de neurones <span class="math inline">\(M\)</span> d’une couche. <a 
 <dd>
 Modèle de langage à plusieurs milliards de paramètres, qui prédit le token suivant d’un texte. <a href="./cours1.html#panorama">CM1 · Panorama</a> · <a href="./cours3.html#en-sortie-dun-llm">CM3 · En sortie d’un LLM</a>
 </dd>
+<dt><strong>LLM juge</strong> (<em>LLM-as-a-judge</em>)</dt>
+<dd>
+Second appel à un LLM, qui reçoit la question, la réponse attendue et la réponse à évaluer, et dit si elle est correcte. On mesure d’abord son accord avec un expert sur un échantillon, puis on relit régulièrement ses verdicts. <a href="./cours5.html#llm-juge">CM5 · LLM juge</a>
+</dd>
 <dt><strong>Logits</strong></dt>
 <dd>
 Scores bruts produits par la dernière couche du réseau, un par classe. Le softmax les transforme en probabilités. <a href="./cours3.html#en-sortie-dun-llm">CM3 · En sortie d’un LLM</a>
@@ -679,6 +789,10 @@ Tableau qui montre combien chaque token regarde les autres : une ligne par token
 <dd>
 Matrice <span class="math inline">\(\mathbf{W}_e\)</span> qui contient l’embedding de chaque token du vocabulaire, une ligne par token. Ses valeurs sont apprises pendant l’entraînement, comme des poids. <a href="./cours3.html#matrice-dembedding">CM3 · Matrice d’embedding</a>
 </dd>
+<dt><strong>MCP</strong> (<em>Model Context Protocol</em>)</dt>
+<dd>
+Protocole standard pour exposer des outils à n’importe quelle application d’IA. Un <strong>serveur MCP</strong> expose des outils ; un <strong>client MCP</strong>, l’application d’IA, les décrit à son LLM et appelle le serveur quand le LLM les demande. <a href="./cours6.html#mcp">CM6 · MCP</a>
+</dd>
 <dt><strong>Mémoire</strong> (des chatbots)</dt>
 <dd>
 Fonction de certains chatbots qui ajoute au contexte des extraits de vos anciennes conversations. Le modèle n’apprend rien : c’est seulement du texte dans la fenêtre de contexte. <a href="./cours3.html#consigne-système-et-messages">CM3 · Consigne système et messages</a>
@@ -686,6 +800,18 @@ Fonction de certains chatbots qui ajoute au contexte des extraits de vos ancienn
 <dt><strong>Message</strong> et <strong>rôle</strong></dt>
 <dd>
 Le contexte d’un chatbot est une liste de messages. Chaque message a un rôle : <code>system</code> (consignes du développeur), <code>user</code> (l’utilisateur) ou <code>assistant</code> (le modèle). <a href="./cours3.html#consigne-système-et-messages">CM3 · Consigne système et messages</a>
+</dd>
+<dt><strong>Métadonnées</strong> (<em>metadata</em>)</dt>
+<dd>
+Informations associées à un chunk : source, titre du document, section, produit, date. On les ajoute au texte du chunk, ou on les utilise comme filtre pendant la recherche. <a href="./cours5.html#métadonnées">CM5 · Métadonnées</a>
+</dd>
+<dt><strong>Minimisation</strong> (des données)</dt>
+<dd>
+Principe du RGPD : on n’envoie au LLM que les données personnelles utiles à la réponse. <a href="./cours6.html#données-personnelles">CM6 · Données personnelles</a>
+</dd>
+<dt><strong>Mise en cache du prompt</strong> (<em>prompt caching</em>)</dt>
+<dd>
+Quand plusieurs requêtes commencent par le même texte, le fournisseur garde ce début en mémoire et facture ses tokens moins cher. La partie fixe du prompt doit donc être placée au début. <a href="./cours4.html#appeler-un-llm-par-api">CM4 · Appeler un LLM par API</a>
 </dd>
 <dt><strong>MLP</strong> (<em>multilayer perceptron</em>, perceptron multicouche)</dt>
 <dd>
@@ -695,6 +821,10 @@ Réseau formé uniquement de couches entièrement connectées, où l’informati
 <dd>
 Fonction <span class="math inline">\(f\)</span> qui transforme une entrée en une sortie : <span class="math inline">\(y = f(x)\)</span>. Dans PyTorch, une classe qui hérite de <code>nn.Module</code>. <a href="./cours1.html#modèle">CM1 · Modèle</a> · <a href="./cours2.html#les-briques">CM2 · Les briques</a>
 </dd>
+<dt><strong>Modèle d’embedding</strong> (<em>embedding model</em>)</dt>
+<dd>
+Modèle qui transforme un texte en embedding. Il se choisit comme un LLM, en le mesurant sur ses propres questions. Changer de modèle oblige à recalculer tous les embeddings : ceux de deux modèles différents ne se comparent pas. <a href="./cours5.html#recherche-sémantique">CM5 · Recherche sémantique</a>
+</dd>
 <dt><strong>Modèle de base</strong> (<em>base model</em>, <em>foundation model</em>, ou <em>pre-trained</em>)</dt>
 <dd>
 Modèle obtenu à la fin du pré-entraînement. Il complète du texte, mais ne sait pas converser. Suffixes <code>-Base</code> ou <code>-pt</code> dans le nom. <a href="./cours3.html#pré-entraînement-pre-training">CM3 · Pré-entraînement</a>
@@ -703,9 +833,25 @@ Modèle obtenu à la fin du pré-entraînement. Il complète du texte, mais ne s
 <dd>
 Modèle qui prend en entrée un texte et prédit le token suivant. C’est un classifieur, avec une classe par token du vocabulaire. <a href="./cours3.html#en-sortie-dun-llm">CM3 · En sortie d’un LLM</a>
 </dd>
+<dt><strong>Modèle de pointe</strong> (<em>frontier model</em>)</dt>
+<dd>
+Les modèles les plus capables du moment, selon les benchmarks. Ils sont en général propriétaires. <a href="./cours4.html#critères">CM4 · Critères</a>
+</dd>
 <dt><strong>Modèle instruct</strong> (<em>instruction tuned</em>)</dt>
 <dd>
 Modèle de base qui a suivi le post-training : il sait converser et refuser les demandes dangereuses. Suffixes <code>-Instruct</code> ou <code>-it</code> dans le nom. <a href="./cours3.html#training-phases">CM3 · Phases d’entraînement</a>
+</dd>
+<dt><strong>Modèle propriétaire</strong></dt>
+<dd>
+Modèle qu’on ne peut utiliser que par l’API ou l’application de son fournisseur : GPT, Claude, Gemini. Le fournisseur peut le modifier ou l’arrêter. <a href="./cours4.html#critères">CM4 · Critères</a>
+</dd>
+<dt><strong>Modèle qui raisonne</strong> (<em>reasoning model</em>)</dt>
+<dd>
+Modèle qui écrit un brouillon avant de répondre. Ses réponses aux problèmes difficiles sont meilleures, mais les tokens du brouillon sont facturés et rallongent la réponse. <a href="./cours4.html#modèles-qui-raisonnent">CM4 · Modèles qui raisonnent</a>
+</dd>
+<dt><strong>Moindre privilège</strong> (<em>least privilege</em>)</dt>
+<dd>
+Défense : chaque outil fait une seule chose, avec une requête fixe. <code>get_order(order_id)</code> plutôt que <code>run_sql(query)</code>. <a href="./cours6.html#défenses">CM6 · Défenses</a>
 </dd>
 </dl>
 </section>
@@ -718,20 +864,45 @@ Unité de calcul qui pondère ses entrées, les somme, ajoute un biais, puis app
 </dd>
 </dl>
 </section>
+<section id="o" class="level2">
+<h2 class="anchored" data-anchor-id="o">O</h2>
+<dl>
+<dt><strong>Open weights</strong> (<em>poids ouverts</em>)</dt>
+<dd>
+Modèle dont les paramètres (poids W) sont téléchargeables : on peut l’installer sur ses serveurs, le louer chez un hébergeur ou le fine-tuner. Exemples : Qwen, Llama, Mistral, gpt-oss. Son code et ses données d’entraînement restent privés : le terme <em>open source</em> est un abus de langage. <a href="./cours4.html#critères">CM4 · Critères</a>
+</dd>
+<dt><strong>Opt-out</strong> (<em>opposition</em>)</dt>
+<dd>
+En Europe, un modèle peut être entraîné sur une œuvre, sauf si son auteur s’y oppose, par exemple dans le fichier <code>robots.txt</code> de son site. <a href="./cours6.html#droit-dauteur">CM6 · Droit d’auteur</a>
+</dd>
+<dt><strong>Outil</strong> (<em>tool</em>)</dt>
+<dd>
+Fonction écrite par le développeur, que le LLM peut demander à un agent d’exécuter. Elle est décrite au LLM par son nom, ce qu’elle fait et ses paramètres (JSON Schema). Les règles de sécurité vont dans le code de l’outil. <a href="./cours6.html#appel-doutil">CM6 · Appel d’outil</a>
+</dd>
+<dt><strong>Overlap</strong> (<em>recouvrement</em>)</dt>
+<dd>
+Dans un chunking à taille fixe, chaque chunk reprend la fin du précédent : une phrase coupée se retrouve entière dans l’un des deux. <a href="./cours5.html#méthodes-de-chunking">CM5 · Méthodes de chunking</a>
+</dd>
+</dl>
+</section>
 <section id="p" class="level2">
 <h2 class="anchored" data-anchor-id="p">P</h2>
 <dl>
+<dt><strong>Paquets inventés</strong> (<em>slopsquatting</em>)</dt>
+<dd>
+Le LLM propose d’installer une bibliothèque qui n’existe pas ; un attaquant publie un paquet malveillant sous ce nom. Vérifiez qu’un paquet existe et qu’il est connu avant de l’installer. <a href="./cours6.html#risques-des-agents-de-code">CM6 · Risques des agents de code</a>
+</dd>
 <dt><strong>Paramètre</strong></dt>
 <dd>
 Valeur ajustée <strong>automatiquement</strong> pendant l’entraînement : les poids et les biais. L’ensemble des paramètres est noté <span class="math inline">\(\theta\)</span>. <a href="./cours1.html#transformation-linéaire">CM1 · Transformation linéaire</a> · <a href="./cours2.html#les-hyperparamètres">CM2 · Les hyperparamètres</a>
 </dd>
-<dt><strong>Passe avant</strong> (<em>forward pass</em>)</dt>
-<dd>
-Calcul de la prédiction, couche après couche, de l’entrée vers la sortie. C’est la méthode <code>forward</code> du modèle. <a href="./cours2.html#passe-avant-et-passe-arrière">CM2 · Passe avant et passe arrière</a>
-</dd>
 <dt><strong>Passe arrière</strong> (<em>backward pass</em>)</dt>
 <dd>
 Calcul des pentes, en partant du coût et en remontant les couches de la sortie vers l’entrée. C’est <code>cost.backward()</code>. <a href="./cours2.html#passe-avant-et-passe-arrière">CM2 · Passe avant et passe arrière</a>
+</dd>
+<dt><strong>Passe avant</strong> (<em>forward pass</em>)</dt>
+<dd>
+Calcul de la prédiction, couche après couche, de l’entrée vers la sortie. C’est la méthode <code>forward</code> du modèle. <a href="./cours2.html#passe-avant-et-passe-arrière">CM2 · Passe avant et passe arrière</a>
 </dd>
 <dt><strong>Perceptron</strong></dt>
 <dd>
@@ -753,6 +924,14 @@ Seconde phase d’entraînement d’un LLM : on spécialise le modèle de base p
 <dd>
 La valeur <span class="math inline">\(z = wx + b\)</span>, sortie de la transformation linéaire avant la fonction d’activation. <a href="./cours2.html#un-neurone-avec-une-dimension">CM2 · Un neurone avec une dimension</a>
 </dd>
+<dt><strong>Précision</strong> (<em>accuracy</em>)</dt>
+<dd>
+Proportion des cas où la sortie est correcte. Pour une extraction, on la calcule champ par champ. <a href="./cours4.html#evaluer-un-prompt">CM4 · Evaluer un prompt</a>
+</dd>
+<dt><strong>Précision du contexte</strong> (<em>context precision</em>)</dt>
+<dd>
+Pour un RAG : la proportion des chunks envoyés au LLM qui sont utiles. <a href="./cours5.html#evaluation">CM5 · Evaluation</a>
+</dd>
 <dt><strong>Pré-entraînement</strong> (<em>pre-training</em>)</dt>
 <dd>
 Première phase d’entraînement d’un LLM : prédire le token suivant sur un énorme corpus de textes (des milliers de milliards de tokens). Le modèle y acquiert ses connaissances. <a href="./cours3.html#pré-entraînement-pre-training">CM3 · Pré-entraînement</a>
@@ -765,9 +944,22 @@ Seconde étape du post-training : on ajuste le modèle pour qu’il se comporte 
 <dd>
 Le nombre de couches cachées d’un réseau. C’est cet empilement qui donne son nom à l’apprentissage profond. <a href="./cours2.html#définition">CM2 · Apprentissage profond</a>
 </dd>
+<dt><strong>Prompt engineering</strong></dt>
+<dd>
+Écrire et améliorer un prompt pour obtenir des réponses justes : rôle, définitions, cas limites, délimiteurs, exemples. Un prompt se mesure sur un dataset de validation. <a href="./cours4.html#prompt-engineering">CM4 · Prompt engineering</a>
+</dd>
 <dt><strong>PyTorch</strong></dt>
 <dd>
 Bibliothèque Python qui calcule automatiquement les pentes, quel que soit le modèle, et fournit des briques toutes prêtes (<code>nn.Linear</code>, <code>nn.ReLU</code>, <code>nn.MSELoss</code>…). <a href="./cours2.html#pytorch">CM2 · PyTorch</a>
+</dd>
+</dl>
+</section>
+<section id="q" class="level2">
+<h2 class="anchored" data-anchor-id="q">Q</h2>
+<dl>
+<dt><strong>Quantification</strong> (<em>quantization</em>)</dt>
+<dd>
+Stocker les poids d’un modèle sur moins de bits (8 ou 4 au lieu de 16). Le modèle prend 2 à 4 fois moins de mémoire, pour une légère perte de qualité. <a href="./cours4.html#hébergement">CM4 · Hébergement</a>
 </dd>
 </dl>
 </section>
@@ -776,11 +968,31 @@ Bibliothèque Python qui calcule automatiquement les pentes, quel que soit le mo
 <dl>
 <dt><strong>RAG</strong> (<em>Retrieval-Augmented Generation</em>)</dt>
 <dd>
-Système qui retrouve les documents pertinents par recherche sémantique, puis les place dans la fenêtre de contexte pour que le LLM réponde à partir de <em>vos</em> documents. <a href="./cours3.html#activité-word-embeddings">CM3 · Activité : word embeddings</a>
+Génération augmentée par la recherche : on recherche les chunks des documents utiles à la question, on les place dans le prompt, et le LLM génère la réponse à partir d’eux. Les paramètres du modèle ne changent pas. On l’utilise quand les documents sont trop nombreux pour le prompt, ou changent souvent. <a href="./cours3.html#activité-word-embeddings">CM3 · Activité : word embeddings</a> · <a href="./cours5.html#rechercher-puis-générer">CM5 · Rechercher, puis générer</a> · <a href="./cours5.html#quand-utiliser-le-rag">CM5 · Quand utiliser le RAG ?</a>
+</dd>
+<dt><strong>RAG agentique</strong> (<em>agentic RAG</em>)</dt>
+<dd>
+RAG où la recherche est un outil d’un agent : le LLM décide s’il faut chercher, et avec quelle requête. <a href="./cours6.html#workflow-ou-agent">CM6 · Workflow ou agent</a>
+</dd>
+<dt><strong>ReAct</strong> (<em>Reason + Act</em>)</dt>
+<dd>
+Nom de la boucle d’un agent : le modèle raisonne, demande un outil, lit le résultat, et recommence. <a href="./cours6.html#la-boucle-de-lagent">CM6 · La boucle de l’agent</a>
+</dd>
+<dt><strong>Recherche approchée</strong> (<em>approximate nearest neighbors</em>, ANN)</dt>
+<dd>
+Recherche d’une base vectorielle, qui ne compare la question qu’à une petite partie des vecteurs grâce à un index. Beaucoup plus rapide, elle peut manquer un bon chunk de temps en temps. <a href="./cours5.html#base-de-données-vectorielle">CM5 · Base de données vectorielle</a>
+</dd>
+<dt><strong>Recherche hybride</strong> (<em>hybrid search</em>)</dt>
+<dd>
+Combine une recherche sémantique et une recherche par mots-clés, puis fusionne les résultats. Les mots-clés retrouvent les références exactes (<code>RS68</code>, <code>CMD-481207</code>), que les embeddings distinguent mal. <a href="./cours5.html#limites-des-embeddings">CM5 · Limites des embeddings</a>
 </dd>
 <dt><strong>Recherche sémantique</strong> (<em>semantic search</em>)</dt>
 <dd>
-Retrouver des documents en comparant leur embedding à celui de la question, plutôt que par mots-clés : on trouve des textes de même sens, même sans mot en commun. <a href="./cours3.html#activité-word-embeddings">CM3 · Activité : word embeddings</a>
+Retrouver des documents en comparant leur embedding à celui de la question, plutôt que par mots-clés : on trouve des textes de même sens, même sans mot en commun. <a href="./cours3.html#activité-word-embeddings">CM3 · Activité : word embeddings</a> · <a href="./cours5.html#recherche-sémantique">CM5 · Recherche sémantique</a>
+</dd>
+<dt><strong>Reformulation de la question</strong> (<em>query rewriting</em>)</dt>
+<dd>
+Dans un chatbot, un premier appel au LLM réécrit la dernière question à partir de l’historique, pour qu’elle soit compréhensible seule : « Et il pèse combien ? » devient « Combien pèse le Polaris RS68 ? ». La recherche utilise la question réécrite. <a href="./cours5.html#conversation">CM5 · Conversation</a>
 </dd>
 <dt><strong>Régression</strong></dt>
 <dd>
@@ -794,6 +1006,10 @@ Modèle <span class="math inline">\(f(x) = wx + b\)</span> : trouver les meilleu
 <dd>
 <span class="math inline">\(\mathrm{ReLU}(z) = \max(0, z)\)</span>. Choix par défaut dans les couches cachées : simple et rapide à calculer. <a href="./cours2.html#sec-neurone-1d">CM2 · Fonction d’activation</a>
 </dd>
+<dt><strong>Reranking</strong> (<em>reclassement</em>)</dt>
+<dd>
+La recherche renvoie beaucoup de chunks (50, par exemple), puis un second modèle, plus lent et plus précis, lit la question avec chaque chunk et les reclasse. On garde les premiers. <a href="./cours5.html#limites-des-embeddings">CM5 · Limites des embeddings</a>
+</dd>
 <dt><strong>Réseau de neurones</strong> (<em>artificial neural network</em>, ANN)</dt>
 <dd>
 Empilement de transformations simples inspiré du cerveau : des neurones organisés en couches. <a href="./cours2.html#réseaux-de-neurones">CM2 · Réseaux de neurones</a>
@@ -805,6 +1021,10 @@ Algorithme qui <strong>calcule</strong> les pentes en remontant les couches, de 
 <dt><strong>Reward model</strong> (<em>modèle de récompense</em>)</dt>
 <dd>
 Modèle entraîné à prédire la note qu’un humain donnerait à une réponse. En RLHF, il note les réponses du LLM pendant l’apprentissage par renforcement. <a href="./cours3.html#preference-fine-tuning">CM3 · Preference fine-tuning</a>
+</dd>
+<dt><strong>RGPD</strong> (règlement général sur la protection des données)</dt>
+<dd>
+Règlement européen sur les données personnelles. Le fournisseur du LLM est un <strong>sous-traitant</strong> de l’entreprise : un contrat encadre l’usage des données, et un envoi hors de l’Union européenne doit être encadré. Les traces d’un agent sont aussi des données personnelles. <a href="./cours6.html#données-personnelles">CM6 · Données personnelles</a>
 </dd>
 <dt><strong>RLAIF</strong> (<em>Reinforcement Learning from AI Feedback</em>)</dt>
 <dd>
@@ -835,9 +1055,17 @@ Fonction d’activation à valeurs dans <span class="math inline">\(]0, 1[\)</sp
 <dd>
 Mesure de l’angle entre deux vecteurs, sans tenir compte de leur longueur. Elle vaut entre -1 et 1 : proche de 1, les deux embeddings ont des sens proches. <a href="./cours3.html#similarité-sémantique">CM3 · Similarité sémantique</a>
 </dd>
+<dt><strong>Skill</strong> (<em>compétence</em>)</dt>
+<dd>
+Dossier réutilisable qui contient des consignes (<code>SKILL.md</code>), et parfois des scripts, pour qu’un agent de code réalise une tâche répétitive. L’agent lit les consignes complètes quand une demande correspond. <a href="./cours6.html#agents-de-code">CM6 · Agents de code</a>
+</dd>
 <dt><strong>Softmax</strong></dt>
 <dd>
 Fonction qui transforme les logits de la couche de sortie en probabilités, entre 0 et 1 et de somme 1. <a href="./cours3.html#classification">CM3 · Classification</a>
+</dd>
+<dt><strong>Sortie structurée</strong> (<em>structured output</em>)</dt>
+<dd>
+L’API impose à la réponse du modèle un format décrit par un schéma JSON. Elle garantit le format, pas la justesse des valeurs. <a href="./cours4.html#sortie-structurée">CM4 · Sortie structurée</a>
 </dd>
 <dt><strong>Sous-apprentissage</strong> (<em>underfitting</em>)</dt>
 <dd>
@@ -846,6 +1074,10 @@ Coût élevé à la fois en entraînement et en validation : le modèle est trop
 <dt><strong>Standardisation</strong> (<em>standardization</em>)</dt>
 <dd>
 Mise à l’échelle (<em>feature scaling</em>) qui ramène chaque caractéristique à une moyenne de 0 et un écart-type de 1 : <span class="math inline">\(x' = (x - \bar{x}) / \sigma_x\)</span>. La descente de gradient converge alors beaucoup plus vite. Vue au TP1b. <a href="./cours1.html#points-à-retenir">CM1 · Points à retenir</a>
+</dd>
+<dt><strong>Supply chain attack</strong> (<em>attaque de la chaîne d’approvisionnement</em>)</dt>
+<dd>
+Attaque qui passe par une dépendance : un paquet piraté, un skill ou un serveur MCP malveillant. Un skill ou un serveur MCP demande autant de confiance qu’un programme qu’on installe. <a href="./cours6.html#risques-des-agents-de-code">CM6 · Risques des agents de code</a>
 </dd>
 <dt><strong>Surapprentissage</strong> (<em>overfitting</em>)</dt>
 <dd>
@@ -864,6 +1096,10 @@ Fonction d’activation en S à valeurs dans <span class="math inline">\(]-1, 1[
 <dd>
 Le pas <span class="math inline">\(\alpha\)</span> de la descente de gradient (<code>lr</code> dans PyTorch). C’est de loin l’hyperparamètre le plus critique : on le cherche en puissances de 10. <a href="./cours1.html#application-sur-une-régression-linéaire">CM1 · Application sur une régression linéaire</a> · <a href="./cours2.html#comment-régler-en-pratique">CM2 · Comment régler en pratique</a>
 </dd>
+<dt><strong>Taux de réussite</strong> (<em>hit rate</em>), ou <strong>rappel à k</strong> (<em>recall@k</em>)</dt>
+<dd>
+Pour la recherche d’un RAG : la proportion de questions dont le bon passage est parmi les <span class="math inline">\(k\)</span> chunks trouvés. Il se mesure sans appel au LLM. <a href="./cours5.html#evaluation">CM5 · Evaluation</a>
+</dd>
 <dt><strong>Température</strong> (<em>temperature</em>)</dt>
 <dd>
 Réglage de la part de hasard dans l’échantillonnage. À 0, toujours le token le plus probable ; au-dessus de 1, les tokens peu probables sortent plus souvent. <a href="./cours3.html#échantillonnage-sampling">CM3 · Échantillonnage</a>
@@ -871,6 +1107,10 @@ Réglage de la part de hasard dans l’échantillonnage. À 0, toujours le token
 <dt><strong>Tenseur</strong> (<em>tensor</em>)</dt>
 <dd>
 Tableau de nombres manipulé par PyTorch. Une opération sur un tenseur s’applique à tous ses éléments d’un coup, sans boucle. <a href="./cours2.html#les-tenseurs">CM2 · Les tenseurs</a>
+</dd>
+<dt><strong>Text-to-SQL</strong></dt>
+<dd>
+Le LLM écrit lui-même une requête SQL à partir de la question. Il répond à des questions imprévues, mais ses requêtes peuvent être fausses, et un utilisateur malveillant peut lui faire lire toute la base. <a href="./cours6.html#qui-décide-de-consulter-la-base">CM6 · Qui décide de consulter la base ?</a>
 </dd>
 <dt><strong>Token</strong></dt>
 <dd>
@@ -884,6 +1124,10 @@ Découpage d’un texte en une liste de tokens, chacun remplacé par son identif
 <dd>
 Réglages qui retirent les tokens trop improbables avant le tirage : top-k garde les <span class="math inline">\(k\)</span> tokens les plus probables, top-p garde les plus probables jusqu’à une probabilité totale <span class="math inline">\(p\)</span>. <a href="./cours3.html#échantillonnage-sampling">CM3 · Échantillonnage</a>
 </dd>
+<dt><strong>Trajectoire</strong> (<em>trajectory</em>)</dt>
+<dd>
+Pour évaluer un agent : les outils qu’il a appelés, avec quels arguments. Une réponse peut annoncer une action qui n’a jamais eu lieu : seule la trajectoire le montre. <a href="./cours6.html#évaluer-un-agent">CM6 · Évaluer un agent</a>
+</dd>
 <dt><strong>Transformation linéaire</strong></dt>
 <dd>
 La formule <span class="math inline">\(wx + b\)</span>, ou <span class="math inline">\(w_1 x_1 + w_2 x_2 + b\)</span> avec plusieurs caractéristiques. Dans PyTorch : <code>nn.Linear</code>. <a href="./cours1.html#transformation-linéaire">CM1 · Transformation linéaire</a>
@@ -891,6 +1135,10 @@ La formule <span class="math inline">\(wx + b\)</span>, ou <span class="math inl
 <dt><strong>Transformer</strong></dt>
 <dd>
 Architecture de réseau de neurones publiée en 2017, fondée sur le mécanisme d’attention. C’est elle qui a permis l’explosion des LLMs. <a href="./cours3.html#lattention">CM3 · L’attention</a>
+</dd>
+<dt><strong>Trio dangereux</strong> (<em>lethal trifecta</em>)</dt>
+<dd>
+Un agent qui réunit un accès à des <strong>données privées</strong>, un <strong>contenu non fiable</strong> lu par le LLM et un <strong>canal de sortie</strong> vers l’extérieur peut être utilisé par un attaquant pour voler des données. La défense sûre : ne jamais réunir les trois dans le même agent. <a href="./cours6.html#le-trio-dangereux">CM6 · Le trio dangereux</a>
 </dd>
 </dl>
 </section>
@@ -908,6 +1156,15 @@ L’entrée <span class="math inline">\(\mathbf{x}\)</span> quand elle comporte 
 <dt><strong>Vocabulaire</strong> (<em>vocabulary</em>)</dt>
 <dd>
 Ensemble de tous les tokens connus d’un modèle de langage, de 32 000 à 200 000 selon les modèles. Il est construit automatiquement avec l’algorithme BPE. <a href="./cours3.html#tokens">CM3 · Tokens</a>
+</dd>
+</dl>
+</section>
+<section id="w" class="level2">
+<h2 class="anchored" data-anchor-id="w">W</h2>
+<dl>
+<dt><strong>Workflow</strong> (<em>étapes fixes</em>)</dt>
+<dd>
+Le programme fixe les étapes, et appelle le LLM à certaines d’entre elles : le tri des mails du TP4, le RAG du TP5. Son coût est connu à l’avance. Dans un agent, le LLM choisit l’étape suivante. <a href="./cours6.html#workflow-ou-agent">CM6 · Workflow ou agent</a>
 </dd>
 </dl>
 
